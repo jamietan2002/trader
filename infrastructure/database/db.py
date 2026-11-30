@@ -413,7 +413,7 @@ CREATE TABLE IF NOT EXISTS alpaca_closed_trades (
     sector TEXT NOT NULL DEFAULT 'Unknown',
     strategy_id TEXT NOT NULL,
     strategy_version INTEGER NOT NULL DEFAULT 1,
-    strategy_name TEXT NOT NULL,
+    strategy_name TEXT NOT NULL DEFAULT '',
     entry_date TEXT NOT NULL,
     exit_date TEXT NOT NULL,
     holding_days INTEGER NOT NULL DEFAULT 1,
@@ -421,6 +421,7 @@ CREATE TABLE IF NOT EXISTS alpaca_closed_trades (
     entry_price REAL NOT NULL,
     exit_price REAL NOT NULL,
     initial_stop_price REAL,
+    take_profit_price REAL,
     realised_pnl_usd REAL NOT NULL,
     realised_return_pct REAL NOT NULL,
     r_multiple REAL NOT NULL DEFAULT 0.0,
@@ -428,6 +429,7 @@ CREATE TABLE IF NOT EXISTS alpaca_closed_trades (
     market_regime TEXT NOT NULL DEFAULT 'UNKNOWN',
     conviction_tier TEXT NOT NULL DEFAULT 'STANDARD',
     exit_reason TEXT NOT NULL DEFAULT 'BRACKET_EXIT',
+    alpaca_exit_order_id TEXT,
     created_at TEXT NOT NULL
 );
 """
@@ -470,6 +472,8 @@ class DatabaseManager:
                 ("equities_universe", "discovery_source", "TEXT NOT NULL DEFAULT 'CORE'"),
                 ("alpaca_position_attribution", "side", "TEXT NOT NULL DEFAULT 'LONG'"),
                 ("alpaca_position_attribution", "market_regime", "TEXT NOT NULL DEFAULT 'UNKNOWN'"),
+                ("alpaca_closed_trades", "take_profit_price", "REAL"),
+                ("alpaca_closed_trades", "alpaca_exit_order_id", "TEXT"),
             ]
             for tbl, col, col_def in migrations:
                 existing_cols = {

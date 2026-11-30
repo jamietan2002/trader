@@ -3849,12 +3849,12 @@ class AlpacaPaperPodManager:
             self.db.execute(
                 """
                 INSERT OR IGNORE INTO alpaca_closed_trades (
-                    trade_id, pod_id, ticker, side, strategy_id, strategy_version,
+                    trade_id, pod_id, ticker, side, strategy_id, strategy_version, strategy_name,
                     sector, market_regime, entry_date, exit_date, holding_days,
                     quantity, entry_price, exit_price, initial_stop_price, take_profit_price,
                     realised_pnl_usd, realised_return_pct, r_multiple,
                     exit_reason, conviction_tier, ai_catalyst_score, alpaca_exit_order_id, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     trade_id,
@@ -3863,6 +3863,7 @@ class AlpacaPaperPodManager:
                     pos_side,
                     str(attr.get("strategy_id") or ""),
                     int(attr.get("strategy_version") or 1),
+                    str(attr.get("strategy_name") or attr.get("strategy_id") or ""),
                     str(attr.get("sector") or "Technology"),
                     str(attr.get("market_regime") or "SIDEWAYS_CHOPPY"),
                     entry_dt,
